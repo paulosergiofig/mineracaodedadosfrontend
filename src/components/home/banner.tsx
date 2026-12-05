@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 import mulherRaioX from "../../assets/imgs/mulher_raiox1.png";
 

@@ -1,4 +1,4 @@
-import { FC, PropsWithChildren, Suspense, useEffect } from "react";
+import { FC, PropsWithChildren, Suspense } from "react";
 import { Button, ContentBox } from "@/components";
 import { useDiagnosisStore } from "@/hooks";
 import DiagnosticoStep2Suspense from "./diagnostico-step-2-suspense";
