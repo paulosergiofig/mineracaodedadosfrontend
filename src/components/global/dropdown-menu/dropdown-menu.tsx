@@ -8,7 +8,7 @@ interface DropdownProps {
     contentClassName?: string
     searchBarIconUrl?: string
     options: {label: string, value: string}[]
-    opcaoSelecionada: any
+    opcaoSelecionada: { label: string; value: string } | undefined
     setOpcaoSelecionada: (option: {label: string, value: string}) => void
 }
 
@@ -24,7 +24,7 @@ export const Dropdown: FC<DropdownProps> = (props) => {
     <DropdownMenu open={!!open}>
     <DropdownMenuTrigger className={`${buttonClassName}`} onClick={() => setOpen(true)}>
       {!!searchBarIconUrl && searchBarIconUrl}
-      {!!opcaoSelecionada ? opcaoSelecionada.label : placeholderText}
+      {opcaoSelecionada ? opcaoSelecionada.label : placeholderText}
     </DropdownMenuTrigger>
     <DropdownMenuContent
     className={`${contentClassName}`}

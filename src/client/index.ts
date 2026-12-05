@@ -1,13 +1,13 @@
-import axios from 'axios'
-import { ReqTypes } from './reqTypes'
+import axios, { type AxiosRequestConfig, type AxiosResponse } from 'axios'
+import { ReqTypes, type ServerRes } from './reqTypes'
 
 const httpClient = axios.create({
     baseURL: 'http://localhost:3000'
 })
 
 const req = {
-    post: (path: string, body: any, options?:any ) => (
-        httpClient.post(path, body, options ).then((response: any) => { return (response.data) })
+    post: (path: string, body: FormData, options?: AxiosRequestConfig) => (
+        httpClient.post<ServerRes>(path, body, options).then((response: AxiosResponse<ServerRes>) => { return (response.data) })
     )
 }
 
@@ -30,8 +30,8 @@ const client: ReqTypes = {
         formData.append("file", dataURLToBlob(reqData.file.data_url));
         console.log(reqData.file)
         formData.append("exam_type", reqData.exam_type);
-        !!reqData.patient_sex && formData.append("patient_sex", reqData.patient_sex)
-        !!reqData.selected_diseases_json && formData.append("selected_diseases_json", JSON.stringify(reqData.selected_diseases_json))
+        if (reqData.patient_sex) formData.append("patient_sex", reqData.patient_sex)
+        if (reqData.selected_diseases_json) formData.append("selected_diseases_json", JSON.stringify(reqData.selected_diseases_json))
 
         return (
             req.post(path, formData, {
@@ -45,4 +45,3 @@ const client: ReqTypes = {
 }
 
 export { client }
-

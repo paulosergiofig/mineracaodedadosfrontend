@@ -1,7 +1,7 @@
 import { ButtonHTMLAttributes, FC, PropsWithChildren } from "react";
 import { twMerge } from "tailwind-merge";
 
-interface ButtonProps extends FC<PropsWithChildren<ButtonHTMLAttributes<any>>> {
+interface ButtonProps extends FC<PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement>>> {
   className?: string;
 }
 

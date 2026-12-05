@@ -2,16 +2,18 @@ import { useDiagnosisStore } from "@/hooks";
 import { Button, CaixaDeUpload, Dropdown } from "@/components";
 import mulherDiagnostico from '../../assets/imgs/mulher_raiox2.png'
 import { client } from "@/client"
+import type { DiagnosisRequest } from "@/client/reqTypes"
 import { FC, PropsWithChildren, useEffect, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { AxiosError } from "axios";
+import { isAxiosError } from "axios";
 import { useNavigate } from "react-router";
+import type { ImageListType, ImageType } from "react-images-uploading";
 
-export const DiagnosticoStep1: FC<PropsWithChildren<{req: any, setReq: (arg: any) => void}>> = (props) => {
+export const DiagnosticoStep1: FC<PropsWithChildren<{req: DiagnosisRequest | undefined, setReq: (arg: DiagnosisRequest | undefined) => void}>> = (props) => {
   // const [reqStatus, setReqStatus] = useState("unrequested");
   const [sexo, setSexo] = useState<{ label: string; value: string }>();
-  const [ file, setFile ] = useState<File>()
-  const [ imagem, setImagem ] = useState<any[]>([])
+  const [ file, setFile ] = useState<ImageType>()
+  const [ imagem, setImagem ] = useState<ImageListType>([])
   const [ reqLimiter, setReqLimiter ] = useState<boolean>(false)
 
   const updateCurrentStep = useDiagnosisStore((state) => state.setDiagnosticoStep);
@@ -23,7 +25,7 @@ export const DiagnosticoStep1: FC<PropsWithChildren<{req: any, setReq: (arg: any
   const isIdadeOssea = examType === 'idade_ossea'
 
   useEffect(() => {
-    if(!!localStorage.getItem('diagnosisType')){
+    if(localStorage.getItem('diagnosisType')){
       const examType = localStorage.getItem('diagnosisType')!
       setExamType(examType)
     }
@@ -37,7 +39,7 @@ export const DiagnosticoStep1: FC<PropsWithChildren<{req: any, setReq: (arg: any
     }
     try {
       setReqLimiter(true)
-      if (!!file){
+      if (file){
         const reqBody = {
           file: file,
           exam_type: examType,
@@ -54,11 +56,10 @@ export const DiagnosticoStep1: FC<PropsWithChildren<{req: any, setReq: (arg: any
           updateCurrentStep(2)
         })
       }
-    } catch (error: any) {
-      if (error.response){
-        const axiosError: AxiosError = error
-        const statusText = axiosError.response?.request.statusText || undefined
-        const statusCode = axiosError.response?.request.status || undefined
+    } catch (error) {
+      if (isAxiosError(error) && error.response){
+        const statusText = error.response?.request.statusText || undefined
+        const statusCode = error.response?.request.status || undefined
         toast.error(`${statusCode? statusCode: ''} : ${statusText? statusText.toString() : ''}`)
         setReqLimiter(false)
       }
@@ -67,9 +68,9 @@ export const DiagnosticoStep1: FC<PropsWithChildren<{req: any, setReq: (arg: any
   }
 
   useEffect(() => {
-    if(!!imagem[0]){
+    if(imagem[0]){
       const propAssertion = Object.keys(imagem[0]).find((el) => el === 'file')
-      if(!!propAssertion) {
+      if(propAssertion) {
         setFile(imagem[0])
       }
     }
@@ -87,7 +88,7 @@ export const DiagnosticoStep1: FC<PropsWithChildren<{req: any, setReq: (arg: any
                 buttonClassName={`
                 z-100
               hover:cursor-pointer bg-white rounded-sm ${
-                !!sexo ? "text-black" : "text-gray-500"
+                sexo ? "text-black" : "text-gray-500"
               }
               2xl:w-[280px] 2xl:py-1 2xl:p-3 2xl:mb-6 2xl:text-sm
               xl:w-[260px] xl:py-1 xl:p-2

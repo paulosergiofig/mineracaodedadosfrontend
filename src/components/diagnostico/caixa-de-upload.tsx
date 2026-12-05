@@ -1,13 +1,13 @@
 import { FC, useEffect } from "react";
-import ReactImageUploading from "react-images-uploading";
+import ReactImageUploading, { type ImageListType } from "react-images-uploading";
 import uploadIcon from "../../assets/imgs/icon_upload.png";
 import confirmedIcon from "../../assets/imgs/icon_confirm.png";
 import {largeSpinner} from '../../assets/spinner'
 import { useToast } from "@/hooks/use-toast";
 
 interface CaixaDeUploadProps {
-  imagem: any;
-  setImagem: (imagem: any) => void;
+  imagem: ImageListType;
+  setImagem: (imagem: ImageListType) => void;
   serverResponseStatus?: string;
 }
 
@@ -15,8 +15,8 @@ export const CaixaDeUpload: FC<CaixaDeUploadProps> = (props) => {
   const { imagem, setImagem, serverResponseStatus } = props;
   const {toast} = useToast()
 
-  const handleUploadedImgSize = (imageList: any) => {
-    if(imageList[0].file.size > 4194304) {
+  const handleUploadedImgSize = (imageList: ImageListType) => {
+    if(imageList[0].file!.size > 4194304) {
       toast.error('O tamanho máximo da imagem deve ser 4MB.')
       return false
     }

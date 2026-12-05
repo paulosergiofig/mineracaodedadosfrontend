@@ -1,20 +1,23 @@
 import { FC, PropsWithChildren, Suspense } from "react";
 import { Button, ContentBox } from "@/components";
 import { useDiagnosisStore } from "@/hooks";
+import type { DiagnosisRequest } from "@/client/reqTypes";
 import DiagnosticoStep2Suspense from "./diagnostico-step-2-suspense";
 import okIcon from "../../assets/imgs/icon_confirmCircled.png";
 import reloadIcon from "../../assets/imgs/reset.png";
 import DetalhesDoDiagnostico from "@/components/diagnostico/detalhes-do-diagnostico";
 
 const DiagnosticoStep2: FC<
-  PropsWithChildren<{ req: any; setReq: (arg: any) => void }>> = (props) => {
+  PropsWithChildren<{ req: DiagnosisRequest | undefined; setReq: (arg: DiagnosisRequest | undefined) => void }>> = (props) => {
   const { req, setReq } = props;
+  // `req` is always set when this step renders: step 1 sets it before advancing.
+  const diagnosis = req!;
   const updateCurrentPage = useDiagnosisStore(
     (state) => state.setDiagnosticoStep
   );
   const goBackToStep1 = () => {
     updateCurrentPage(1);
-    setReq({})
+    setReq(undefined)
   };
 
   return (
@@ -28,7 +31,7 @@ const DiagnosticoStep2: FC<
             <ContentBox.Title>Imagem Original</ContentBox.Title>
             <ContentBox.Content className="flex items-center justify-center">
               <Suspense fallback={<DiagnosticoStep2Suspense />}>
-                <img src={req.file.data_url} alt="imagem-original" className="max-w-full max-h-full object-contain"/>
+                <img src={diagnosis.file.data_url} alt="imagem-original" className="max-w-full max-h-full object-contain"/>
               </Suspense>
             </ContentBox.Content>
           </ContentBox.Root>
@@ -51,7 +54,7 @@ const DiagnosticoStep2: FC<
             </ContentBox.Title>
             <ContentBox.Content className="flex items-center justify-center">
               <Suspense fallback={<DiagnosticoStep2Suspense />}>
-                <DetalhesDoDiagnostico diagnosticos={req.results}/>
+                <DetalhesDoDiagnostico diagnosticos={diagnosis.results}/>
               </Suspense>
             </ContentBox.Content>
           </ContentBox.Root>

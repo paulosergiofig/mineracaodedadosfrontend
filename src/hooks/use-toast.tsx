@@ -1,14 +1,15 @@
 import { toast } from "react-toastify"
+import type { ReactNode } from "react"
 import confirmIcon from '../assets/imgs/icon_confirmFilled.png'
 import { toastSpinner } from '../assets/toast-spinner'
 
 interface toast {
-    success: (args: any) => string | number
-    error: (args: any) => string | number
-    promise?: (arg: any) => string | number
-    loading: (arg: any) => string | number
+    success: (args: string) => string | number
+    error: (args: string) => string | number
+    promise?: (arg: string) => string | number
+    loading: (arg: string) => string | number
     update: {
-        success: (id: string | number, props?: any) => void
+        success: (id: string | number, props?: ReactNode) => void
     }
 }
 
@@ -86,7 +87,7 @@ const appToast: toast = {
     update: {
         success: (id, props) => {
                 return toast.update(id, {
-                    render: {...props? props : toastComponent('Diagnóstico concluído', 'success')}
+                    render: props ?? toastComponent('Diagnóstico concluído', 'success')
                 })    
         }
     }
